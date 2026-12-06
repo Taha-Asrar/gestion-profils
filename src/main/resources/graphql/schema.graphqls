@@ -1,0 +1,40 @@
+type Droit {
+  id: ID!
+  code: String!
+  libelle: String
+}
+
+type Profil {
+  id: ID!
+  nom: String!
+  description: String
+  droits: [Droit]
+}
+
+type Utilisateur {
+  id: ID!
+  username: String!
+  email: String!
+  actif: Boolean!
+  profils: [Profil]
+}
+
+input UtilisateurInput {
+  username: String!
+  password: String
+  email: String!
+  actif: Boolean
+  profilIds: [ID!]
+}
+
+type Query {
+  allUtilisateurs: [Utilisateur]
+  utilisateurById(id: ID!): Utilisateur
+}
+
+type Mutation {
+  createUtilisateur(input: UtilisateurInput!): Utilisateur
+  updateUtilisateur(id: ID!, input: UtilisateurInput!): Utilisateur
+  deleteUtilisateur(id: ID!): Boolean
+  assignProfilsToUtilisateur(utilisateurId: ID!, profilIds: [ID!]!): Utilisateur
+}
